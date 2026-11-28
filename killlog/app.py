@@ -11,7 +11,7 @@ from typing import Callable
 
 from .config import Config
 from .killlist import KillListMerger, KillRow, is_pmc
-from .obs_frames import ObsUnavailable, StreamInfo
+from .obs_frames import ObsRequestFailed, ObsUnavailable, StreamInfo
 from .records import MyStream, build_record
 from .tarkovlog import RaidEnded, RaidInfo, RaidStarted
 from .twitch import TwitchError
@@ -63,10 +63,18 @@ class Logger:
         self.obs_warned = False
         self.next_poll = 0.0
         self.next_sheet_tick = 0.0
+        self._errors_said: set[str] = set()
 
     # -- plumbing ---------------------------------------------------------
     def say(self, msg: str) -> None:
         self.out(f"[{self.wall():%H:%M:%S}] {msg}")
+
+    def _error_once(self, what: str, exc: Exception) -> None:
+        msg = f"{what}: {type(exc).__name__}: {exc}"
+        if msg not in self._errors_said:
+            self._errors_said.add(msg)
+            self.say(f"{msg} (the logger keeps going)")
+            traceback.print_exc()
 
     def _submit(self, fn, *args) -> None:
         def guarded():
@@ -89,16 +97,48 @@ class Logger:
                 self.obs_warned = True
             self.obs_down_until = now + self.OBS_RETRY_S
             return None
+        except ObsRequestFailed as exc:   # OBS is fine, this one frame is not: skip it
+            self._error_once("OBS gave no picture", exc)
+            return None
         if self.obs_warned:
             self.say("OBS is answering again.")
             self.obs_warned = False
         return img
 
+    def shutdown(self) -> None:
+        for s in self.sinks:
+            close = getattr(s, "close", None)
+            if close is None:
+                continue
+            try:
+                msg = close()
+            except Exception as exc:
+                msg = f"Could not finish saving: {exc}"
+            if msg:
+                self.say(msg)
+
     # -- the tick -----------------------------------------------------------
     def step(self) -> None:
         now = self.clock()
+        try:
+            self._step(now)
+        except Exception as exc:       # last resort: one bad tick must never stop the logger
+            self._error_once("Unexpected error", exc)
+            if self.watching and self.list_seen:
+                try:
+                    self._finish(now)
+                except Exception as exc2:
+                    self._error_once("Could not save that kill list", exc2)
+            self.watching = False
+
+    def _step(self, now: float) -> None:
         if self.tailer is not None:
-            for ev in self.tailer.poll():
+            try:
+                events = self.tailer.poll()
+            except Exception as exc:
+                self._error_once("Could not read the Tarkov log", exc)
+                events = []
+            for ev in events:
                 self._on_event(ev, now)
         if self.watching:
             self._watch_tick(now)
@@ -160,7 +200,11 @@ class Logger:
         img = self._grab(1920, now)
         if img is None:
             return
-        frame = self.reader(img)
+        try:
+            frame = self.reader(img)
+        except Exception as exc:       # an odd frame counts as "no kill list here"
+            self._error_once("Could not read a frame", exc)
+            frame = None
         if frame is None:
             if self.list_seen:
                 self.misses += 1
@@ -190,7 +234,7 @@ class Logger:
             return
         tag = (self.raid_end or self.wall()).strftime("%Y%m%d-%H%M%S")
         path = self.captures / f"{tag}_{len(self.shots) + 1:02d}.png"
-        self.shots.append(str(path))
+        self.shots.append(f"{self.captures.name}/{path.name}")   # relative: no user name in a shared sheet
 
         def write():
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -220,7 +264,7 @@ class Logger:
         if now >= self.obs_down_until:
             try:
                 info = self.frames.stream_info()
-            except ObsUnavailable:
+            except (ObsUnavailable, ObsRequestFailed):
                 info = None
         shot = self.shots[0] if self.shots else ""
         self._submit(self._record, pmc, raid_start, map_name, info, shot, estimated)
@@ -270,7 +314,9 @@ def run(cfg: Config, root: Path) -> int:
     from .output import CsvSink, SheetSink
     from .tarkovlog import LogTailer, find_logs_root
     from .twitch import Gql
+    from . import console
 
+    console.disable_quick_edit()     # a stray click in this window would otherwise pause the logger
     print("Tarkov kill logger. Leave this window open while you play; Ctrl+C stops it.")
     try:
         ocr = WindowsOcr()
@@ -278,7 +324,9 @@ def run(cfg: Config, root: Path) -> int:
         print(f"Windows OCR is not available: {exc}")
         return 1
     logs = find_logs_root(cfg.tarkov_folder)
-    tailer = LogTailer(logs) if logs else None
+    # With no folder set, keep looking: the tournament client may start after the logger.
+    finder = None if cfg.tarkov_folder else (lambda: find_logs_root(""))
+    tailer = LogTailer(logs, finder=finder) if logs else None
     if logs:
         print(f"Tarkov logs: {logs}")
     else:
@@ -299,6 +347,8 @@ def run(cfg: Config, root: Path) -> int:
     logger = Logger(tailer, frames, lambda img: read_frame(img, ocr), sinks, Gql(), roster, cfg,
                     executor=executor, captures=root / "captures",
                     ended=lambda img: bool(ended_re.search(ocr.text(img).upper())))
+    if tailer is not None:
+        tailer.on_switch = lambda p: logger.say(f"Another Tarkov install started logging; following {p} now.")
     print(f"Kills go to {root / 'kills.csv'}" + (" and the Google Sheet." if cfg.sheet_url else "."))
     try:
         while True:
@@ -308,4 +358,5 @@ def run(cfg: Config, root: Path) -> int:
     except KeyboardInterrupt:
         print("Stopping; finishing any kills still being saved...")
         executor.shutdown(wait=True)
+        logger.shutdown()
     return 0

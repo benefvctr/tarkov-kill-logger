@@ -11,7 +11,8 @@ twitch_channel = "leth1"
 sheet_url = ""
 
 # Optional: your Tarkov install folder, only if --check says it cannot find the logs.
-tarkov_folder = ""
+# Keep the single quotes, for example: tarkov_folder = 'D:\Battlestate Games\EFT'
+tarkov_folder = ''
 
 [advanced]
 obs_host = "localhost"

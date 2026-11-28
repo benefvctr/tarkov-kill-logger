@@ -38,3 +38,12 @@ def test_run_test_says_when_nothing_found(tmp_path):
     out = []
     assert run_test(str(clip), fps=2, out=out.append) == 1
     assert any("No kill list found" in m for m in out)
+
+
+def test_broken_config_prints_a_message_instead_of_a_traceback(tmp_path, monkeypatch, capsys):
+    import killlog.__main__ as cli
+
+    (tmp_path / "config.toml").write_text('twitch_channel = leth1\n', encoding="utf-8")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    assert cli.main(["--check"]) == 2
+    assert "config.toml has a mistake" in capsys.readouterr().out

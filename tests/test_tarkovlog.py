@@ -95,3 +95,65 @@ def test_find_logs_root_finds_tournament_install_next_to_live(tmp_path, fixtures
 
 def test_find_logs_root_none_when_nothing(tmp_path):
     assert find_logs_root("", appdata=str(tmp_path)) is None
+
+
+def _launcher(tmp_path, games_root):
+    launcher = tmp_path / "AppData" / "Battlestate Games" / "BsgLauncher"
+    launcher.mkdir(parents=True)
+    (launcher / "settings").write_text(json.dumps({"gamesRootDir": str(games_root)}))
+    return str(tmp_path / "AppData")
+
+
+def test_tailer_follows_an_install_that_starts_logging_later(tmp_path, fixtures):
+    bsg = tmp_path / "BSG"
+    live = bsg / "Escape from Tarkov"
+    root, _ = _make_logs(live, fixtures)
+    appdata = _launcher(tmp_path, live)
+    clock = [0.0]
+    switched = []
+    t = LogTailer(root, finder=lambda: find_logs_root("", appdata=appdata), clock=lambda: clock[0],
+                  on_switch=switched.append)
+    assert [type(e) for e in t.poll()] == [RaidInfo, RaidStarted, RaidEnded]
+    tdir = bsg / "EFT Tournament" / "Logs" / "log_2026.11.28_9-30-00_1.3.0.2.48779"
+    tdir.mkdir(parents=True)
+    (tdir / "2026.11.28_9-30-00_1.3.0.2.48779 application_000.log").write_text(
+        "2026-11-28 10:05:00.000|1.3.0.2.48779|Info|application|GameStarted:1(1) real:1(1) diff:0\n")
+    future = time.time() + 5
+    os.utime(tdir, (future, future))
+    clock[0] = 5.0
+    assert t.poll() == []                     # rescans every 10 s, not every poll
+    clock[0] = 11.0
+    ev = t.poll()
+    assert [type(e) for e in ev] == [RaidStarted]
+    assert switched == [bsg / "EFT Tournament" / "Logs"]
+    assert t.root == bsg / "EFT Tournament" / "Logs"
+
+
+def test_find_logs_root_looks_in_battlestate_folders_on_other_drives(tmp_path):
+    d = tmp_path / "D" / "Battlestate Games" / "EFT"
+    (d / "Logs" / "log_2026.11.28_9-00-00_1.3.0.0.2").mkdir(parents=True)
+    got = find_logs_root("", appdata=str(tmp_path / "nope"), bsg_dirs=[tmp_path / "D" / "Battlestate Games"])
+    assert got == d / "Logs"
+
+
+def test_logs_candidates_lists_every_install(tmp_path):
+    from killlog.tarkovlog import logs_candidates
+
+    live = tmp_path / "BSG" / "Escape from Tarkov"
+    tourney = tmp_path / "BSG" / "EFT Tournament"
+    for p in (live, tourney):
+        (p / "Logs" / "log_2026.11.01_1-00-00_1.3.0.0.1").mkdir(parents=True)
+    appdata = _launcher(tmp_path, live)
+    assert set(logs_candidates("", appdata=appdata, bsg_dirs=[])) == {live / "Logs", tourney / "Logs"}
+
+
+def test_check_advice_for_old_log_and_two_installs(tmp_path):
+    from datetime import date
+
+    from killlog.check import logs_advice
+
+    a, b = tmp_path / "A" / "Logs", tmp_path / "B" / "Logs"
+    notes = logs_advice([a, b], newest=datetime(2026, 11, 20, 21, 0), today=date(2026, 11, 28))
+    text = " ".join(notes)
+    assert "2 Tarkov installs" in text and "Nov 20" in text
+    assert logs_advice([a], newest=datetime(2026, 11, 28, 9, 0), today=date(2026, 11, 28)) == []

@@ -5,7 +5,7 @@ from PIL import Image
 from killlog.app import Logger
 from killlog.config import Config
 from killlog.killlist import KillListFrame, KillRow
-from killlog.obs_frames import ObsUnavailable, StreamInfo
+from killlog.obs_frames import ObsRequestFailed, ObsUnavailable, StreamInfo
 from killlog.tarkovlog import RaidEnded, RaidInfo, RaidStarted
 from killlog.twitch import TwitchError, User, Video
 
@@ -41,15 +41,22 @@ class Frames:
         self.attempts = 0
         self.down = False
         self.info = StreamInfo(False, None, 0)
+        self.req_fail = 0
+        self.info_error = None
 
     def grab(self, width):
         self.attempts += 1
+        if self.req_fail:
+            self.req_fail -= 1
+            raise ObsRequestFailed("GetSourceScreenshot returned code 702")
         if self.down:
             raise ObsUnavailable("OBS is not running or its websocket is off")
         self.grabs.append((self.clock.t, width))
         return Image.new("RGB", (width, width * 9 // 16), (40, 40, 40))
 
     def stream_info(self, now=None):
+        if self.info_error:
+            raise self.info_error
         return self.info
 
 
@@ -240,3 +247,91 @@ def test_kill_list_frames_saved(tmp_path):
     pngs = sorted(tmp_path.glob("*.png"))
     assert len(pngs) == 2 and all(p.with_suffix(".txt").exists() for p in pngs)
     assert sink.recs[0]["screenshot"].endswith(pngs[0].name)
+
+
+class Boom:
+    """Reader that raises on the frames listed in `bad`, else plays `seq`."""
+
+    def __init__(self, seq, bad):
+        self.seq, self.bad, self.n = list(seq), set(bad), 0
+
+    def __call__(self, img):
+        self.n += 1
+        if self.n in self.bad:
+            raise ValueError("odd frame")
+        return self.seq.pop(0) if self.seq else None
+
+
+def test_reader_error_is_a_skipped_frame():
+    lg, clock, t, frames, sink, out = make(Boom([LIST, LIST], bad={2}))
+    raid(t)
+    lg.step()
+    end(t)
+    run(lg, clock, 30)                       # must not raise
+    assert [r["victim"] for r in sink.recs] == ["Ratshooter-TTV", "???"]
+    assert sum("odd frame" in m for m in out) == 1
+
+
+def test_tailer_error_does_not_stop_the_logger():
+    lg, clock, t, frames, sink, out = make(Reader([LIST]))
+    calls = {"n": 0}
+    real = t.poll
+
+    def flaky():
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise OSError("log folder vanished")
+        return real()
+
+    t.poll = flaky
+    lg.step()                                # must not raise
+    raid(t)
+    lg.step()
+    end(t)
+    run(lg, clock, 20)
+    assert [r["victim"] for r in sink.recs] == ["Ratshooter-TTV", "???"]
+    assert sum("log folder vanished" in m for m in out) == 1
+
+
+def test_obs_request_error_skips_the_frame_without_backing_off():
+    lg, clock, t, frames, sink, out = make(Reader([LIST]))
+    frames.req_fail = 2
+    raid(t)
+    lg.step()
+    end(t)
+    run(lg, clock, 6)                         # 3 s: two failed grabs, then the list
+    assert len(frames.grabs) >= 1
+    run(lg, clock, 20)
+    assert [r["victim"] for r in sink.recs] == ["Ratshooter-TTV", "???"]
+    assert sum("702" in m for m in out) == 1
+
+
+def test_stream_info_request_error_still_saves_the_kills():
+    lg, clock, t, frames, sink, out = make(Reader([LIST]))
+    frames.info_error = ObsRequestFailed("GetProfileParameter returned code 600")
+    raid(t)
+    lg.step()
+    end(t)
+    run(lg, clock, 20)
+    assert [r["victim"] for r in sink.recs] == ["Ratshooter-TTV", "???"]
+
+
+def test_shutdown_closes_sinks_and_reports():
+    class Held(Sink):
+        def close(self):
+            return "kills.csv was locked, so 1 kill(s) went to kills_pending_x.csv"
+
+    lg, clock, t, frames, sink, out = make()
+    lg.sinks = [Held()]
+    lg.shutdown()
+    assert any("kills_pending_x.csv" in m for m in out)
+
+
+def test_screenshot_path_in_the_record_is_relative(tmp_path):
+    lg, clock, t, frames, sink, out = make(Reader([LIST]), captures=tmp_path / "captures")
+    raid(t)
+    lg.step()
+    end(t)
+    run(lg, clock, 20)
+    png = sorted((tmp_path / "captures").glob("*.png"))[0]
+    assert sink.recs[0]["screenshot"] == f"captures/{png.name}"

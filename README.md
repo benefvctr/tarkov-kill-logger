@@ -40,15 +40,18 @@ one row per PMC kill to `kills.csv` (and optionally a Google Sheet):
    Click **Show Connect Info** and copy the password.
 3. **Double-click `run.cmd`.** The first time it installs Python (if needed) and its packages,
    then asks for the OBS password and writes it to `config.toml`. Close it after it starts.
-4. **Check:** open a terminal in the folder and run `run.cmd --check` (or edit the desktop
-   shortcut's target to add `--check`). Every line should say OK. Run it with OBS open, ideally
-   with Tarkov running, and once more after your first raid: the Tarkov logs line should then
-   count that raid.
+4. **Check:** double-click `check.cmd` (same as `run.cmd --check`). Every line should say OK.
+   Run it with OBS open, ideally with Tarkov running, and once more after your first raid: the
+   Tarkov logs line should then count that raid.
 5. **Play:** start `run.cmd` (or the "Kill Logger" desktop shortcut) before your first raid and
    leave the window open. It prints a line when a raid starts and ends, and one per PMC kill.
+   If you have both the live and the tournament client installed, either start order works: the
+   logger follows whichever one wrote a log last and switches within 10 s when the other one
+   starts. Starting the tournament client before the logger is the cleanest.
 
 `config.toml` has four settings: `obs_password`, `twitch_channel`, `sheet_url` (optional) and
-`tarkov_folder` (only if `--check` cannot find your Tarkov logs).
+`tarkov_folder` (only if `--check` cannot find your Tarkov logs; put the folder in single
+quotes, like `tarkov_folder = 'D:\Battlestate Games\EFT'`).
 
 ### One habit after each raid
 
@@ -85,8 +88,9 @@ and add a line `nickname,channel`. The roster always wins.
 
 ## Files it writes
 
-- `kills.csv`: the log (open it in Excel or Google Sheets; it is safe to keep it open, rows wait
-  and go in when you close it).
+- `kills.csv`: the log. You can open it in Excel while the logger runs: new rows wait and go in
+  within a minute of closing Excel. If Excel still has it open when you stop the logger, those
+  rows go to `kills_pending_<time>.csv` next to it instead; copy them into `kills.csv`.
 - `captures\`: every kill-list frame it read, with the raw text next to it, so nothing is lost
   even if a row was misread.
 - `config.toml`, `roster.csv`, `sheet_queue.jsonl`: your settings and the sheet's retry queue.

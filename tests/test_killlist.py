@@ -102,3 +102,29 @@ def test_is_pmc():
     mk = lambda f: killlist.KillRow(1, "Customs", 1, "x", None, f, "")
     assert is_pmc(mk("USEC")) and is_pmc(mk("BEAR")) and is_pmc(mk("PMC"))
     assert not is_pmc(mk("SCAV")) and not is_pmc(mk("INFECTED"))
+
+
+def _hms(s):
+    h, m, x = map(int, s.split(":"))
+    return h * 3600 + m * 60 + x
+
+
+def test_half_scrolled_rows_are_not_read(fixtures, ocr):
+    """Mid-scroll, a row cut in half by the list edge must be skipped, not misread."""
+    exp = json.loads((fixtures / "killlist" / "expected.json").read_text())
+    truth = {_hms(r["elapsed"]) for n in ("infected_top.png", "infected_scrolled.png") for r in exp[n]["rows"]}
+    top = Image.open(fixtures / "killlist" / "infected_top.png").convert("RGB")
+    view_top, view_bot = 244, 845
+    merger = KillListMerger()
+    bogus = []
+    for shift in range(0, 61, 6):           # the list content moved up by `shift` px inside its box
+        im = top.copy()
+        im.paste(top.crop((0, view_top + shift, 1920, view_bot)), (0, view_top))
+        if shift:
+            im.paste(top.crop((0, view_bot - 4, 1920, view_bot)).resize((1920, shift)), (0, view_bot - shift))
+        f = read_frame(im, ocr)
+        assert f is not None
+        bogus += [(shift, r.elapsed, r.name) for r in f.rows if r.elapsed not in truth]
+        merger.add(f)
+    assert bogus == []
+    assert len(merger.rows()) == len(exp["infected_top.png"]["rows"])

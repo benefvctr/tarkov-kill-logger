@@ -30,6 +30,8 @@ _ROW_PITCH = 60
 _SCROLL_X = 1633
 _TRACK_TOP = 250
 _TRACK_BOTTOM = 838
+_VIEW_TOP, _VIEW_BOTTOM = 244, 845   # the list box rows scroll inside
+_EDGE = 14              # a row centre this close to the box edge is cut in half mid-scroll
 
 _FACTIONS = ["USEC", "BEAR", "SCAV", "PMC", "INFECTED", "BOSS", "RAIDER", "ROGUE", "GUARD",
              "CULTIST", "BLOODHOUND", "ZRYACHIY", "PARTISAN"]
@@ -121,6 +123,9 @@ def _find_layout(words: list[OcrWord]) -> _Layout | None:
     var = sum((d - mx) ** 2 for d, _ in xs)
     a = sum((d - mx) * (o - my) for d, o in xs) / var
     b = my - a * mx
+    # 720p..4K is a scale of 0.67..2; anything else (or a poor fit) is some other screen.
+    if not 0.4 <= a <= 2.5 or max(abs(a * d + b - o) for d, o in xs) > 30 * a:
+        return None
     header_y = sum(w.cy for w in best) / n - a * 5.5   # header words are ~11 px tall at 1080p
     return _Layout(a, b, header_y)
 
@@ -158,6 +163,8 @@ def _read_player_cell(img: Image.Image, ocr, lay: _Layout, cy: float) -> str:
 def _scrollbar(img: Image.Image, lay: _Layout) -> tuple[bool, bool]:
     gray = img.convert("L")
     x = int(round(lay.x(_SCROLL_X)))
+    if not 0 <= x < img.width:
+        return False, False
     top, bottom = int(lay.y(_TRACK_TOP - 30)), int(lay.y(_TRACK_BOTTOM + 2))
     ys = [y for y in range(max(top, 0), min(bottom, img.height)) if gray.getpixel((x, y)) > 150]
     if len(ys) < 40 * lay.a:
@@ -224,7 +231,10 @@ def read_frame(img: Image.Image, ocr) -> KillListFrame | None:
     lay, centers, cells = geom
     rows: list[KillRow] = []
     nums: list[int | None] = []
+    lo, hi = lay.y(_VIEW_TOP) + _EDGE * lay.a, lay.y(_VIEW_BOTTOM) - _EDGE * lay.a
     for cy, cell in zip(centers, cells):
+        if not lo <= cy <= hi:
+            continue                         # half hidden by the box edge: a later frame has it whole
         elapsed = _digit_reader().seconds(time_cell(img, lay, cy))
         if elapsed is None and cell["TIME"]:
             elapsed = parse_elapsed(_cell_text(cell["TIME"]))

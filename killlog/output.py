@@ -5,6 +5,7 @@ import csv
 import json
 import time
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
@@ -66,6 +67,30 @@ class CsvSink:
         self._pending.clear()
         self.last_error = ""
         return n
+
+    def tick(self) -> None:
+        """Called every minute: retry rows held while the file was locked."""
+        self.flush()
+
+    def close(self, now: datetime | None = None) -> str:
+        """Last try at shutdown; rows that still cannot go in are saved next to the file."""
+        self.flush()
+        if not self._pending:
+            return ""
+        now = now or datetime.now()
+        side = self.path.with_name(f"{self.path.stem}_pending_{now:%Y%m%d-%H%M%S}.csv")
+        n = len(self._pending)
+        try:
+            with open(side, "w", newline="", encoding="utf-8-sig") as f:
+                w = csv.DictWriter(f, fieldnames=HEADER, extrasaction="ignore")
+                w.writeheader()
+                for rec in self._pending:
+                    w.writerow(rec)
+        except OSError as exc:
+            names = ", ".join(r.get("victim", "?") for r in self._pending)
+            return f"{n} kill(s) could not be saved anywhere ({exc}): {names}"
+        self._pending.clear()
+        return f"{self.path.name} was locked, so {n} kill(s) went to {side.name}; copy them into {self.path.name}."
 
 
 class SheetError(Exception):

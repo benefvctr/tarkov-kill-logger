@@ -12,9 +12,11 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import Callable
 
 
 @dataclass(frozen=True)
@@ -36,30 +38,62 @@ class RaidEnded:
 
 _LINE = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+)\|[^|]*\|[^|]*\|application\|(.*)$")
 _INFO = re.compile(r"Location: ([^,\s']+), Sid: ([^,\s']+)")
-DEFAULT_BSG_ROOT = Path(r"C:\Battlestate Games")
+RESCAN_S = 10.0           # look for a newer Tarkov install this often
 
 
 def _has_logs(d: Path) -> bool:
-    return d.is_dir() and any(p.is_dir() for p in d.glob("log_*"))
+    try:
+        return d.is_dir() and any(p.is_dir() for p in d.glob("log_*"))
+    except OSError:
+        return False
 
 
 def _newest_mtime(logs: Path) -> float:
-    return max((p.stat().st_mtime for p in logs.glob("log_*") if p.is_dir()), default=0.0)
+    best = 0.0
+    try:
+        for p in logs.glob("log_*"):
+            try:
+                if p.is_dir():
+                    best = max(best, p.stat().st_mtime)
+            except OSError:
+                pass
+    except OSError:
+        pass
+    return best
 
 
-def find_logs_root(configured: str = "", appdata: str | None = None) -> Path | None:
-    """The Logs folder of the Tarkov install that ran most recently.
+def newest_log_time(logs: Path) -> datetime | None:
+    t = _newest_mtime(logs)
+    return datetime.fromtimestamp(t) if t else None
 
-    `configured` may be the Logs folder or the install folder. Without it, look at
-    the launcher's gamesRootDir and every folder next to it (the tournament branch
-    installs to a folder of its own), and pick the one with the newest log.
+
+def _fixed_drives() -> list[Path]:
+    try:
+        import ctypes
+        k32 = ctypes.windll.kernel32
+        mask = k32.GetLogicalDrives()
+    except (AttributeError, OSError):
+        return []
+    drives = []
+    for i in range(26):
+        if mask >> i & 1:
+            root = f"{chr(65 + i)}:\\"
+            if k32.GetDriveTypeW(root) == 3:          # DRIVE_FIXED: skips network and removable drives
+                drives.append(Path(root))
+    return drives
+
+
+def logs_candidates(configured: str = "", appdata: str | None = None,
+                    bsg_dirs: list[Path] | None = None) -> list[Path]:
+    """Every Logs folder that holds Tarkov logs.
+
+    `configured` may be the Logs folder or the install folder. Without it, look at the
+    launcher's gamesRootDir, the folders in and next to it (the tournament branch installs
+    to a folder of its own), and every "<drive>:/Battlestate Games" folder.
     """
     if configured:
         p = Path(configured)
-        for cand in (p, p / "Logs"):
-            if _has_logs(cand):
-                return cand
-        return None
+        return next(([c] for c in (p, p / "Logs") if _has_logs(c)), [])
     search_defaults = appdata is None
     appdata = appdata if appdata is not None else os.environ.get("APPDATA", "")
     roots: list[Path] = []
@@ -70,16 +104,23 @@ def find_logs_root(configured: str = "", appdata: str | None = None) -> Path | N
             roots.append(Path(games_root))
     except (OSError, ValueError):
         pass
-    if search_defaults:
-        roots.append(DEFAULT_BSG_ROOT / "Escape from Tarkov")
-    candidates: set[Path] = set()
-    for r in roots:
-        for d in [r] + ([c for c in r.parent.iterdir() if c.is_dir()] if r.parent.is_dir() else []):
-            if _has_logs(d / "Logs"):
-                candidates.add(d / "Logs")
-    if not candidates:
-        return None
-    return max(candidates, key=_newest_mtime)
+    if bsg_dirs is None:
+        bsg_dirs = [d / "Battlestate Games" for d in _fixed_drives()] if search_defaults else []
+    installs = set(roots)
+    for parent in {r.parent for r in roots} | set(roots) | set(bsg_dirs):
+        try:
+            if parent.is_dir():
+                installs.update(c for c in parent.iterdir() if c.is_dir())
+        except OSError:
+            pass
+    return sorted({i / "Logs" for i in installs if _has_logs(i / "Logs")})
+
+
+def find_logs_root(configured: str = "", appdata: str | None = None,
+                   bsg_dirs: list[Path] | None = None) -> Path | None:
+    """The Logs folder of the Tarkov install that ran most recently."""
+    cands = logs_candidates(configured, appdata, bsg_dirs)
+    return max(cands, key=_newest_mtime) if cands else None
 
 
 def _parse_time(stamp: str) -> datetime:
@@ -89,8 +130,12 @@ def _parse_time(stamp: str) -> datetime:
 class LogTailer:
     """Poll the newest application log under a Logs folder for raid events."""
 
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Path, finder: Callable[[], Path | None] | None = None,
+                 clock: Callable[[], float] = time.monotonic,
+                 on_switch: Callable[[Path], None] | None = None) -> None:
         self.root = Path(root)
+        self.finder, self.clock, self.on_switch = finder, clock, on_switch
+        self._next_scan = clock() + RESCAN_S
         self._file: Path | None = None
         self._pos = 0
         self._partial = b""
@@ -108,7 +153,19 @@ class LogTailer:
     def current_file(self) -> Path | None:
         return self._file
 
+    def _rescan(self) -> None:
+        """Switch to another install when it has logged more recently (e.g. the tournament client)."""
+        if self.finder is None or self.clock() < self._next_scan:
+            return
+        self._next_scan = self.clock() + RESCAN_S
+        new = self.finder()
+        if new is not None and Path(new) != self.root:
+            self.root, self._file = Path(new), None
+            if self.on_switch:
+                self.on_switch(self.root)
+
     def poll(self) -> list[RaidStarted | RaidInfo | RaidEnded]:
+        self._rescan()
         f = self._newest_file()
         if f is None:
             return []

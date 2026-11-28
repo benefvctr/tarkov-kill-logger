@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 import pytest
 from PIL import Image
 
-from killlog.obs_frames import ALLOWED_REQUESTS, ObsConnection, ObsFrames, ObsUnavailable
+from killlog.obs_frames import ALLOWED_REQUESTS, ObsConnection, ObsFrames, ObsRequestFailed, ObsUnavailable
 
 
 def _png(color, size=(1920, 1080)):
@@ -122,3 +122,83 @@ def test_connection_refuses_requests_outside_the_allowlist():
             conn.call(bad)
     assert ALLOWED_REQUESTS == {"GetVersion", "GetStreamStatus", "GetInputList", "GetInputSettings",
                                 "GetCurrentProgramScene", "GetSourceScreenshot", "GetProfileParameter"}
+
+
+class FailingObs(FakeObs):
+    """GetSourceScreenshot on a source in `fail` errors the way OBS does for a 0x0 source."""
+
+    def __init__(self, fail=(), **kw):
+        super().__init__(**kw)
+        self.fail = set(fail)
+
+    def call(self, req, data=None):
+        if req == "GetSourceScreenshot" and data["sourceName"] in self.fail:
+            self.calls.append((req, data))
+            raise ObsRequestFailed("GetSourceScreenshot returned code 702 (Failed to render)")
+        return super().call(req, data)
+
+
+TWO_EFT = dict(inputs=[{"inputName": "EFT old", "inputKind": "game_capture"},
+                       {"inputName": "EFT", "inputKind": "game_capture"}],
+               settings={"EFT old": {"window": "EscapeFromTarkov.exe"}, "EFT": {"window": "EscapeFromTarkov.exe"}})
+
+
+def test_source_request_error_keeps_the_connection():
+    connects = []
+    obs = FailingObs(fail={"EFT"})
+
+    def connect():
+        connects.append(1)
+        return obs
+
+    f = ObsFrames(connect, source="EFT", log=lambda m: None)
+    for _ in range(2):
+        with pytest.raises(ObsRequestFailed):
+            f.grab(1920)
+    assert len(connects) == 1
+
+
+def test_failing_source_switches_to_program_scene():
+    msgs = []
+    f = ObsFrames(lambda: FailingObs(fail={"EFT"}), source="EFT", log=msgs.append)
+    for _ in range(ObsFrames.FAIL_LIMIT):
+        with pytest.raises(ObsRequestFailed):
+            f.grab(1920)
+    assert f.source == ObsFrames.PROGRAM
+    assert f.grab(1920).size == (1920, 1080)
+    assert any("program scene" in m for m in msgs)
+
+
+def test_pick_source_skips_a_capture_that_cannot_give_a_picture():
+    obs = FailingObs(fail={"EFT old"}, **TWO_EFT)
+    assert ObsFrames(lambda: obs, log=lambda m: None).pick_source("") == "EFT"
+    assert all(d["imageWidth"] == 64 for r, d in obs.calls if r == "GetSourceScreenshot")
+
+
+def test_pick_source_prefers_a_capture_that_is_not_black():
+    obs = FakeObs(colors={"EFT old": (0, 0, 0)}, **TWO_EFT)
+    assert ObsFrames(lambda: obs, log=lambda m: None).pick_source("") == "EFT"
+    all_black = FakeObs(colors={"EFT old": (0, 0, 0), "EFT": (0, 0, 0)}, **TWO_EFT)
+    assert ObsFrames(lambda: all_black, log=lambda m: None).pick_source("") == "EFT old"
+
+
+def test_connection_turns_obs_request_errors_into_request_failed():
+    from obsws_python.error import OBSSDKRequestError
+
+    class Req:
+        def send(self, *a, **k):
+            raise OBSSDKRequestError("GetSourceScreenshot", 702, "Failed to render")
+
+    with pytest.raises(ObsRequestFailed, match="702"):
+        ObsConnection(Req()).call("GetSourceScreenshot", {})
+
+
+def test_program_scene_retries_a_capture_that_had_no_picture():
+    obs = FailingObs(fail={"EFT"})            # Tarkov not running yet: its capture is 0x0
+    f = ObsFrames(lambda: obs, log=lambda m: None)
+    f.grab(640)
+    assert f.source == ObsFrames.PROGRAM and f.tarkov_inputs == ["EFT"]
+    obs.fail.clear()                          # Tarkov started
+    for _ in range(ObsFrames.REPICK_GRABS):
+        f.grab(640)
+    assert f.source == "EFT"

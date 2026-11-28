@@ -43,9 +43,14 @@ def main(argv: list[str] | None = None) -> int:
         from .testmode import run_test
         return run_test(a.test, a.start, a.duration, a.fps)
 
-    from .config import load
+    from .config import ConfigError, load
     ask = input if sys.stdin and sys.stdin.isatty() else None
-    cfg = load(ROOT / "config.toml", ROOT / "config.default.toml", ask=ask)
+    try:
+        cfg = load(ROOT / "config.toml", ROOT / "config.default.toml", ask=ask)
+    except ConfigError as exc:
+        print(exc)
+        print("Open config.toml in Notepad, fix that line, save, and run this again.")
+        return 2
     if a.check:
         from .check import run_check
         return run_check(cfg, ROOT)

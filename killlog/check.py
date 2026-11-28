@@ -1,6 +1,7 @@
 """--check: confirm everything works before going live."""
 from __future__ import annotations
 
+from datetime import date, datetime
 from pathlib import Path
 from typing import Callable
 
@@ -9,12 +10,65 @@ from PIL import Image, ImageStat
 from .config import Config
 
 
+def logs_advice(candidates: list[Path], newest: datetime | None, today: date) -> list[str]:
+    """Warnings about which Tarkov install the logger will follow."""
+    notes = []
+    if len(candidates) > 1:
+        names = ", ".join(c.parent.name for c in candidates)
+        notes.append(f"{len(candidates)} Tarkov installs have logs ({names}). The logger follows whichever one "
+                     "wrote a log most recently and switches within 10 s when another one starts, so either "
+                     "start order works.")
+    if newest is None or newest.date() != today:
+        when = f"{newest:%a %b %d}" if newest else "an unknown day"
+        notes.append(f"the newest log is from {when}. Start the Tarkov client you will play (the tournament one "
+                     "if you have it), get to the main menu, and run --check again to confirm this line shows today.")
+    return notes
+
+
+def check_obs(frames, configured: str, ok: Callable[[str], None], warn: Callable[[str], None],
+              bad: Callable[[str], None]) -> None:
+    from .obs_frames import ObsFrames, ObsRequestFailed, ObsUnavailable
+
+    try:
+        ok(f"connected to {frames.version()}")
+        src = frames.pick_source(configured)
+        if src == ObsFrames.PROGRAM and frames.tarkov_inputs:
+            names = ", ".join(f"'{n}'" for n in frames.tarkov_inputs)
+            warn(f"found Tarkov capture {names} but OBS has no picture of it yet. Normal if Tarkov is not "
+                 "running or that scene is not live; start Tarkov and run --check again to see it picked.")
+            return
+        if src == ObsFrames.PROGRAM:
+            warn("no Tarkov game capture found, so the tool reads the program scene. That works if the "
+                 "kill list is visible on stream; to read the game directly, start Tarkov and run --check "
+                 "again, or set obs_source in config.toml.")
+        else:
+            ok(f"reading frames from source '{src}'")
+        img = frames.grab(1920)
+        if ImageStat.Stat(img.convert("L").resize((64, 36))).mean[0] < ObsFrames.BLACK_MEAN:
+            warn(f"that source is black right now ({img.width}x{img.height}). Normal if Tarkov is not running.")
+        else:
+            ok(f"got a {img.width}x{img.height} picture from it")
+        info = frames.stream_info()
+        if info.delay_s:
+            ok(f"stream delay of {info.delay_s} s is added to your own VOD links")
+    except ObsRequestFailed as exc:
+        if configured:
+            bad(f"OBS gives no picture of '{configured}' ({exc}). Check that obs_source in config.toml matches "
+                "a source name in OBS exactly, or leave it blank to find the Tarkov capture automatically.")
+        else:
+            warn(f"OBS gives no picture right now ({exc}). Normal if Tarkov is not running; run --check "
+                 "again with Tarkov at the main menu.")
+    except ObsUnavailable as exc:
+        bad(f"{exc}. In OBS: Tools > WebSocket Server Settings > tick Enable WebSocket server, "
+            "then copy the password (Show Connect Info) into config.toml as obs_password.")
+
+
 def run_check(cfg: Config, root: Path, out: Callable[[str], None] = print) -> int:
     from .killlist import read_frame
-    from .obs_frames import ObsConnection, ObsFrames, ObsUnavailable
+    from .obs_frames import ObsConnection, ObsFrames
     from .ocr import OcrUnavailable, WindowsOcr
     from .output import SheetError, ping
-    from .tarkovlog import LogTailer, RaidEnded, RaidStarted, find_logs_root
+    from .tarkovlog import LogTailer, RaidEnded, RaidStarted, find_logs_root, logs_candidates, newest_log_time
     from .twitch import Gql, TwitchError
 
     failures: list[str] = []
@@ -58,6 +112,8 @@ def run_check(cfg: Config, root: Path, out: Callable[[str], None] = print) -> in
         tailer = LogTailer(logs)
         events = tailer.poll()
         ok(f"newest log: {tailer.current_file}")
+        for note in logs_advice(logs_candidates(cfg.tarkov_folder), newest_log_time(logs), date.today()):
+            warn(note)
         starts = [e for e in events if isinstance(e, RaidStarted)]
         ends = [e for e in events if isinstance(e, RaidEnded)]
         if starts:
@@ -70,26 +126,7 @@ def run_check(cfg: Config, root: Path, out: Callable[[str], None] = print) -> in
     out("\nOBS")
     frames = ObsFrames(lambda: ObsConnection.connect(cfg.obs_host, cfg.obs_port, cfg.obs_password),
                        source=cfg.obs_source, log=lambda m: None)
-    try:
-        ok(f"connected to {frames.version()}")
-        src = frames.pick_source(cfg.obs_source)
-        if src == ObsFrames.PROGRAM:
-            warn("no Tarkov game capture found, so the tool reads the program scene. That works if the "
-                 "kill list is visible on stream; to read the game directly, start Tarkov and run --check "
-                 "again, or set obs_source in config.toml.")
-        else:
-            ok(f"reading frames from source '{src}'")
-        img = frames.grab(1920)
-        if ImageStat.Stat(img.convert("L").resize((64, 36))).mean[0] < ObsFrames.BLACK_MEAN:
-            warn(f"that source is black right now ({img.width}x{img.height}). Normal if Tarkov is not running.")
-        else:
-            ok(f"got a {img.width}x{img.height} picture from it")
-        info = frames.stream_info()
-        if info.delay_s:
-            ok(f"stream delay of {info.delay_s} s is added to your own VOD links")
-    except ObsUnavailable as exc:
-        bad(f"{exc}. In OBS: Tools > WebSocket Server Settings > tick Enable WebSocket server, "
-            "then copy the password (Show Connect Info) into config.toml as obs_password.")
+    check_obs(frames, cfg.obs_source, ok, warn, bad)
 
     out("\nTwitch")
     if not cfg.twitch_channel:

@@ -15,3 +15,13 @@ def test_find_leaks_names_file_and_string():
 
 def test_find_leaks_is_case_insensitive():
     assert make_release.find_leaks({"x": b"SomeOne"}, ["someone"]) == [("x", "someone")]
+
+
+def test_every_fixture_file_is_in_git():
+    import subprocess
+
+    root = Path(__file__).resolve().parent.parent
+    tracked = set(subprocess.run(["git", "ls-files", "tests/fixtures"], cwd=root, capture_output=True,
+                                 text=True, check=True).stdout.splitlines())
+    on_disk = {p.relative_to(root).as_posix() for p in (root / "tests" / "fixtures").rglob("*") if p.is_file()}
+    assert on_disk - tracked == set()

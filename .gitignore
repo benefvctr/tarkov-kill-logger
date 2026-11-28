@@ -5,9 +5,10 @@ __pycache__/
 config.toml
 roster.csv
 kills.csv
+kills_pending_*.csv
 sheet_queue.jsonl
-captures/
-logs/
+/captures/
+/logs/
 dist/
 .release-guard
 .superpowers/

@@ -168,3 +168,43 @@ def test_sheet_queue_survives_restart(tmp_path):
 def test_sheet_without_url_does_nothing(tmp_path):
     sink = SheetSink("", "Logger", queue_path=tmp_path / "q.jsonl")
     assert sink.write({"kill_key": "x"}) is False and not (tmp_path / "q.jsonl").exists()
+
+
+def _locking_open(p, real_open, times):
+    state = {"left": times}
+
+    def fake(path, *a, **k):
+        mode = a[0] if a else k.get("mode", "r")
+        if str(path) == str(p) and "a" in mode and state["left"] != 0:
+            state["left"] -= 1
+            raise PermissionError("file is open in Excel")
+        return real_open(path, *a, **k)
+    return fake
+
+
+def test_csv_tick_retries_without_waiting_for_another_kill(tmp_path, monkeypatch):
+    p = tmp_path / "kills.csv"
+    real_open = open
+    monkeypatch.setattr("builtins.open", _locking_open(p, real_open, 1))
+    sink = CsvSink(p)
+    sink.write(build_record(_row(), RAID, "Customs", FakeGql(), {}, None, "", 30))
+    assert sink.pending == 1
+    sink.tick()
+    assert sink.pending == 0 and len(list(csv.DictReader(real_open(p, encoding="utf-8-sig")))) == 1
+
+
+def test_csv_close_saves_held_rows_to_a_side_file(tmp_path, monkeypatch):
+    p = tmp_path / "kills.csv"
+    real_open = open
+    monkeypatch.setattr("builtins.open", _locking_open(p, real_open, -1))     # locked the whole time
+    sink = CsvSink(p)
+    sink.write(build_record(_row(), RAID, "Customs", FakeGql(), {}, None, "", 30))
+    msg = sink.close(datetime(2026, 11, 28, 14, 5, 9))
+    side = tmp_path / "kills_pending_20261128-140509.csv"
+    assert side.name in msg and sink.pending == 0
+    rows = list(csv.DictReader(real_open(side, encoding="utf-8-sig")))
+    assert [r["victim"] for r in rows] == ["Ratshooter-TTV"]
+
+
+def test_csv_close_with_nothing_held_says_nothing(tmp_path):
+    assert CsvSink(tmp_path / "kills.csv").close() == ""
