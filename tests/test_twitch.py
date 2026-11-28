@@ -46,7 +46,8 @@ def test_tarkov_live_lists_logins(gql):
 
 @pytest.mark.parametrize("nick,login", [("Ratshooter-TTV", "ratshooter"), ("TTV_Sniper", "sniper"),
                                         ("DonkeyKongTTV", "donkeykong"), ("VaseLineYautja", "vaselineyautja"),
-                                        ("Leth1", "leth1")])
+                                        ("Leth1", "leth1"), ("Xenonø5", "xenon05"),
+                                        ("Vector—X", "vector_x")])
 def test_normalize_strips_ttv(nick, login):
     assert login in normalize_nickname(nick)
 

@@ -61,6 +61,15 @@ def is_pmc(row: KillRow) -> bool:
     return row.faction in PMC_FACTIONS
 
 
+_NAME_FIXES = str.maketrans({"ø": "0", "Ø": "0", "—": "-", "–": "-", "−": "-"})
+
+
+def clean_name(text: str) -> str:
+    """Tarkov's font slashes its zeros, which OCR reads as a Danish o; its dash reads as a long dash.
+    Nicknames are only Latin letters, digits, - and _, so both map back safely."""
+    return text.translate(_NAME_FIXES)
+
+
 _ZERO = "ØøOoQD"
 _COLON = "•·.,;'`-–—"
 
@@ -241,11 +250,11 @@ def read_frame(img: Image.Image, ocr) -> KillListFrame | None:
         if elapsed is None:
             continue
         faction = normalize_faction(_cell_text(cell["FACTION"]))
-        name = _cell_text(cell["PLAYER"])
+        name = clean_name(_cell_text(cell["PLAYER"]))
         if faction == "PMC":
             name = UNKNOWN
         elif not name and faction in {"USEC", "BEAR"}:
-            name = _read_player_cell(img, ocr, lay, cy) or UNKNOWN
+            name = clean_name(_read_player_cell(img, ocr, lay, cy)) or UNKNOWN
         elif not name:
             name = UNKNOWN
         lvl_digits = re.sub(r"[^0-9]", "", _cell_text(cell["LVL"]))

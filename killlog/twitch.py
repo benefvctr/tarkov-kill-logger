@@ -145,7 +145,8 @@ class Gql:
 
 def normalize_nickname(nick: str) -> list[str]:
     """Twitch logins a Tarkov nickname could belong to, most specific first."""
-    base = nick.strip().lower()
+    from .killlist import clean_name
+    base = clean_name(nick).strip().lower()
     stripped = _AFFIX.sub("", base)
     out: list[str] = []
     for c in (base.replace("-", "_"), base.replace("-", ""),

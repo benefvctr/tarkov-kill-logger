@@ -98,6 +98,29 @@ def test_faction_misreads(raw, norm):
     assert killlist.normalize_faction(raw) == norm
 
 
+@pytest.mark.parametrize("raw,clean", [("Xenonø5", "Xenon05"), ("QUATTGØØN", "QUATTG00N"),
+                                       ("Vector—X", "Vector-X"), ("Vector–X", "Vector-X"),
+                                       ("Bad_GameDev", "Bad_GameDev"), ("???", "???")])
+def test_clean_name_undoes_the_slashed_zero_font(raw, clean):
+    assert killlist.clean_name(raw) == clean
+
+
+def test_read_frame_cleans_player_names(fixtures, ocr):
+    from dataclasses import replace
+
+    class Slashed:
+        """Real OCR, but reading the font's slashed zero as a Danish o (what Windows OCR does live)."""
+
+        def words(self, img):
+            return [replace(w, text=w.text.replace("68", "6ø")) for w in ocr.words(img)]
+
+        def text(self, img):
+            return ocr.text(img)
+
+    frame = read_frame(Image.open(fixtures / "killlist" / "customs_3.png"), Slashed())
+    assert frame.rows[0].name == "ExtractCamper60"
+
+
 def test_is_pmc():
     mk = lambda f: killlist.KillRow(1, "Customs", 1, "x", None, f, "")
     assert is_pmc(mk("USEC")) and is_pmc(mk("BEAR")) and is_pmc(mk("PMC"))
