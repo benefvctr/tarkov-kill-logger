@@ -1,0 +1,5 @@
+nickname,channel
+# Optional. Copy this file to roster.csv when a player's Tarkov nickname is not their Twitch name.
+# One line per player: the in-game nickname, then the Twitch channel (name or full link).
+# Example:
+# SomeNickname-TTV,https://www.twitch.tv/some_channel

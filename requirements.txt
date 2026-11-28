@@ -1,0 +1,14 @@
+# Exact versions this tool was tested with. setup.ps1 installs these into .venv.
+# Works on Python 3.12, 3.13 and 3.14 (64-bit Windows).
+obsws-python==1.8.1
+pillow==13.0.0
+streamlink==8.6.3
+imageio-ffmpeg==0.8.2
+# Windows' built-in OCR (Windows.Media.Ocr) through PyWinRT
+winrt-runtime==3.2.1
+winrt-Windows.Media.Ocr==3.2.1
+winrt-Windows.Graphics.Imaging==3.2.1
+winrt-Windows.Storage.Streams==3.2.1
+winrt-Windows.Globalization==3.2.1
+winrt-Windows.Foundation==3.2.1
+winrt-Windows.Foundation.Collections==3.2.1

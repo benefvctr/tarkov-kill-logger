@@ -1,0 +1,23 @@
+# Tarkov kill logger settings. run.cmd makes config.toml from this file the first time.
+
+# OBS > Tools > WebSocket Server Settings: tick "Enable WebSocket server",
+# click "Show Connect Info" and copy the Server Password here.
+obs_password = ""
+
+# Your Twitch channel, for links into your own VOD.
+twitch_channel = "leth1"
+
+# Optional: a Google Sheet web app URL (README, "Google Sheet"). Blank = kills.csv only.
+sheet_url = ""
+
+# Optional: your Tarkov install folder, only if --check says it cannot find the logs.
+tarkov_folder = ""
+
+[advanced]
+obs_host = "localhost"
+obs_port = 4455
+# OBS source to read the kill list from. Blank = find the Tarkov game capture by itself.
+obs_source = ""
+sheet_tab = "Logger"
+# Links land this many seconds before the moment.
+lead_seconds = 30

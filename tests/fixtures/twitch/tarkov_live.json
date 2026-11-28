@@ -1,0 +1,957 @@
+{
+ "data": {
+  "game": {
+   "streams": {
+    "edges": [
+     {
+      "cursor": "eyJzIjo2MzYuMjM0MDU5MDA3NjYsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T23:52:58Z",
+       "broadcaster": {
+        "login": "stankrat",
+        "displayName": "stankRat"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo2MTQuOTIyMjI4OTcxNDc4MSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T02:06:02Z",
+       "broadcaster": {
+        "login": "desmondpilak",
+        "displayName": "DesmondPilak"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyNjMuMjY2NjI3OTM3Mzg0NTYsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:14:45Z",
+       "broadcaster": {
+        "login": "toastracktv",
+        "displayName": "ToastRackTV"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyMDcuMzM1NDU2MzI3MTQ3NjUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T00:16:11Z",
+       "broadcaster": {
+        "login": "ryantheninja_",
+        "displayName": "RyanTheNinja_"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNTEuNjg1OTA5OTU2ODUzMzUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T00:11:40Z",
+       "broadcaster": {
+        "login": "emm3d",
+        "displayName": "Emm3D"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMTYuNjk0OTE2NzI2MDE4OTksImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T22:02:34Z",
+       "broadcaster": {
+        "login": "nyxia",
+        "displayName": "Nyxia"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo5Ni44NDE0ODc3MTAzMjcyNiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:41:36Z",
+       "broadcaster": {
+        "login": "hrrn0x0",
+        "displayName": "\u306f\u308b\u308b\u3061\u3083\u3093"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo3OC45MjU1NDYyOTMxMjk1NywiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T21:12:52Z",
+       "broadcaster": {
+        "login": "roargy",
+        "displayName": "Roargy"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo2OC43OTE3OTQ0MTEwOTEwOSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:01:38Z",
+       "broadcaster": {
+        "login": "terps",
+        "displayName": "terps"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo2MS40MjMzNTQwNzg0MTU2MywiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:32:05Z",
+       "broadcaster": {
+        "login": "mii_0414",
+        "displayName": "\u307f\u3043\u3043\u3043\u3043\u3043\u3043"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo1Ni4yNjc2NDA1NTYwMzgyNywiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T01:51:50Z",
+       "broadcaster": {
+        "login": "bereangaming",
+        "displayName": "BereanGaming"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo0OS4wMTY2MzQ4NzcwNzY1MiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T23:09:04Z",
+       "broadcaster": {
+        "login": "wexssa",
+        "displayName": "WEXSSA"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo0OS4xOTQ3ODcyMDkyMDAzOSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T20:32:55Z",
+       "broadcaster": {
+        "login": "p1rozok00",
+        "displayName": "p1rozok00"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo0NS40NDQzODYyMDAxNTE1LCJkIjpmYWxzZSwidCI6dHJ1ZX0=",
+      "node": {
+       "createdAt": "2026-11-28T01:07:12Z",
+       "broadcaster": {
+        "login": "oknen",
+        "displayName": "oknen"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo0My41NTg5NjcxNDgzMTY3OCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T20:54:23Z",
+       "broadcaster": {
+        "login": "gfaust",
+        "displayName": "gfaust"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo0My45NDY4OTUyMzU2NzE0MDYsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T20:05:11Z",
+       "broadcaster": {
+        "login": "ozisan2",
+        "displayName": "ozisan2"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo0MS45ODM2ODMxODc1MTA3NCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:59:59Z",
+       "broadcaster": {
+        "login": "kaptainkay",
+        "displayName": "KaptainKay"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjozNC4yMDg4NzA0ODAxMTg1MiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:21:34Z",
+       "broadcaster": {
+        "login": "phil_jt",
+        "displayName": "Phil_JT"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjozMy43MzY3NTgwODM5NzUxMiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T15:47:19Z",
+       "broadcaster": {
+        "login": "ejiejidayo",
+        "displayName": "ejiejidayo"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjozMy44ODc3Mjg3MzA2NTYxNCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T18:34:43Z",
+       "broadcaster": {
+        "login": "kindercsgo",
+        "displayName": "kindercsgo"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjozMy45NjA0ODAxODU0NDkyMzUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:12:51Z",
+       "broadcaster": {
+        "login": "6uspense",
+        "displayName": "6uspense"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjozMi4wNTAwMTMxOTgwNjMyNSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T22:10:25Z",
+       "broadcaster": {
+        "login": "gambrinus1995",
+        "displayName": "gambrinus1995"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjozMi40NjYyMzQ3NDQxNjkzNCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:15:04Z",
+       "broadcaster": {
+        "login": "xbunnystyx",
+        "displayName": "xBunnyStyx"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyOS41NDA4NDg5NTQ3MDY2NSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T21:45:21Z",
+       "broadcaster": {
+        "login": "igra_govna",
+        "displayName": "igra_govna"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyOS4xMDM3ODYwNjk2OTExMzIsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:07:28Z",
+       "broadcaster": {
+        "login": "anbusmoke_",
+        "displayName": "AnbuSmoke_"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyOS4wNDI1NTQxOTA4NTc5MywiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T01:13:13Z",
+       "broadcaster": {
+        "login": "mooonlun4",
+        "displayName": "\u308b\u308b_\ub8e8\ub8e8"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyOS44ODg4ODg1MTEzMTUxOTQsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:51:50Z",
+       "broadcaster": {
+        "login": "dustymed",
+        "displayName": "DustyMed"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyOC43MTU3NzEwNjM4NjMyNDcsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:12:47Z",
+       "broadcaster": {
+        "login": "saintd3",
+        "displayName": "SaintD3"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyNy4wMzMzMzg1NzQyMzQ3MSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T02:09:40Z",
+       "broadcaster": {
+        "login": "u_rie_ch",
+        "displayName": "\u304b\u307c\u3061\u3083\u3061\u3083\u3093"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyNi45MTQzMzc0NDEwNzI0MTIsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T22:07:58Z",
+       "broadcaster": {
+        "login": "zodientv",
+        "displayName": "ZodienTV"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyNS42Mzg2OTY2MjcxNDE2MDYsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T21:57:34Z",
+       "broadcaster": {
+        "login": "shotsofvaca_",
+        "displayName": "ShotsOfVaca_"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyNC41NzIyOTUyNDExOTExMiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:54:15Z",
+       "broadcaster": {
+        "login": "s3v3nsouls",
+        "displayName": "S3v3nSouls"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyNC41MTkzMjcwNTAxOTU4NSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T21:52:31Z",
+       "broadcaster": {
+        "login": "kiska_hunter",
+        "displayName": "kiska_hunter"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyNC42NTQyOTM3ODMxNjEzOTMsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T17:10:12Z",
+       "broadcaster": {
+        "login": "maykibriki",
+        "displayName": "Maykibriki"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyNC4yMzY2ODk5NjA4NzE5ODUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:44:05Z",
+       "broadcaster": {
+        "login": "yuchandesuyo_",
+        "displayName": "\u3086\u3061\u3083\u3093\u3067\u3059\u3088"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyMy4yMzkzNDY3MzMzNzI1MDcsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T23:19:37Z",
+       "broadcaster": {
+        "login": "t4m4de",
+        "displayName": "t4m4de"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyMy42MzE4MDcyNDI5MDAwODgsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T23:31:23Z",
+       "broadcaster": {
+        "login": "megalumvt",
+        "displayName": "MegalumVT"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyMS4wNTA0MzU2MTQ3ODM4ODMsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T18:14:38Z",
+       "broadcaster": {
+        "login": "burntdaily",
+        "displayName": "Burntdaily"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyMC43NTY3MDE5NzUwNzI4OTcsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T21:29:50Z",
+       "broadcaster": {
+        "login": "fredkrugger",
+        "displayName": "FredKrugger"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyMC43MDEwOTk3MDc5MDgyNTIsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T15:39:39Z",
+       "broadcaster": {
+        "login": "luvopana",
+        "displayName": "luvopana"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyMC4xMzc3OTE5NzE5NDA5NjMsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T20:23:48Z",
+       "broadcaster": {
+        "login": "mrfeelsbad1",
+        "displayName": "MrFeelsBad1"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoyMC43OTE1OTY2ODMzOTIyMDcsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T18:40:23Z",
+       "broadcaster": {
+        "login": "therealalexir",
+        "displayName": "TheRealAlexir"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxOS42NDE4OTUzNjM3MjI0MzcsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T22:54:09Z",
+       "broadcaster": {
+        "login": "nanaseriously",
+        "displayName": "NanaSeriously"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxOS44MTk4OTM3MzQ5NTMzNDMsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:56:22Z",
+       "broadcaster": {
+        "login": "samuraikitsune",
+        "displayName": "samuraikitsune"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxOC4zMzExODM4MDc3Njg2NjcsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-26T16:20:25Z",
+       "broadcaster": {
+        "login": "outc1der_247",
+        "displayName": "outc1der_247"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNy45MzMyNDczODA2NDE1OCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T21:52:17Z",
+       "broadcaster": {
+        "login": "skidmercs",
+        "displayName": "skidmercs"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNy4wMDExNjU0NTI0MTM1MywiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T01:42:19Z",
+       "broadcaster": {
+        "login": "aquahs__",
+        "displayName": "AquaHS__"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNi42NTY4OTE0NjI3Nzg4OCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T23:47:20Z",
+       "broadcaster": {
+        "login": "kituneyu",
+        "displayName": "\u72d0\u30e6\u30a6"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNi41MTA1MzI1NTEwOTgyNzIsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T23:22:54Z",
+       "broadcaster": {
+        "login": "mockwater",
+        "displayName": "mockwater"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNi42OTI2NjE4NzI1Mjc3MTUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T02:15:10Z",
+       "broadcaster": {
+        "login": "capnmikeee",
+        "displayName": "CapnMikeee"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNi44Nzc2NjczNDE1ODU2NiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T12:47:34Z",
+       "broadcaster": {
+        "login": "alpacasnackpack",
+        "displayName": "Alpacasnackpack"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNS4xMTQ2NjYxNjI1NTEwNzEsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T22:20:20Z",
+       "broadcaster": {
+        "login": "whahaha",
+        "displayName": "Whahaha"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNS4yNjk2NTM1MDAxMjA1NCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T02:12:39Z",
+       "broadcaster": {
+        "login": "dabluedude",
+        "displayName": "DaBluedude"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNS45ODAwMjIxOTY0MjA0NzUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T22:09:09Z",
+       "broadcaster": {
+        "login": "serakudo",
+        "displayName": "SeraKudo"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNS43MDUzNDE5NjkzMTUyNzYsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T17:17:13Z",
+       "broadcaster": {
+        "login": "queenmeepz",
+        "displayName": "QueenMeepz"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNC43NDY0NTE3ODY2NjAyMjksImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:58:10Z",
+       "broadcaster": {
+        "login": "unchartedx",
+        "displayName": "UnchartedX"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNC43MTY1MDc3MjM3MjE3OTQsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T00:03:07Z",
+       "broadcaster": {
+        "login": "virtuallyunplayable",
+        "displayName": "VirtuallyUnplayable"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNC44NzkzMDQ4NDk1MTQ1NzUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-26T11:19:31Z",
+       "broadcaster": {
+        "login": "acid_firedtv",
+        "displayName": "acid_firedTV"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNC4wNzYwNDU5MTg1Mjg5MzIsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:39:13Z",
+       "broadcaster": {
+        "login": "lemondedemick",
+        "displayName": "LeMondeDeMick"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNC4wMTI2NTU5NDYxOTYyMSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-26T15:44:43Z",
+       "broadcaster": {
+        "login": "swirrrly",
+        "displayName": "Swirrrly"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxNC4zNjgzMTg2OTQ5NjIyNjIsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T02:01:04Z",
+       "broadcaster": {
+        "login": "beardedtortle",
+        "displayName": "BeardedTortle"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMy45Njk5ODcxMzA3MTY5MDUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T23:49:49Z",
+       "broadcaster": {
+        "login": "rafaieul",
+        "displayName": "Rafaieul"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMy4xMjI5MzMwOTMyNTQyMDYsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T17:36:01Z",
+       "broadcaster": {
+        "login": "shadowgamertim",
+        "displayName": "ShadowGamerTim"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMy4zODc2Nzc3Mjc1OTAyNCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T02:05:34Z",
+       "broadcaster": {
+        "login": "gizmolu",
+        "displayName": "GizmoLu"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMy44MDQ1MDUyNTQ3OTQ5NjEsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T22:36:39Z",
+       "broadcaster": {
+        "login": "notgato7",
+        "displayName": "notgato7"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMi43OTkzMDU3MDUwNzQwNiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:50:14Z",
+       "broadcaster": {
+        "login": "daparooo",
+        "displayName": "Daparooo"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMi44Njg0MjA1NTM4Mjg2ODgsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T17:48:55Z",
+       "broadcaster": {
+        "login": "cbw337",
+        "displayName": "cbw337"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMi44MzU0NTE1NzU0MjM0NjMsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T23:35:58Z",
+       "broadcaster": {
+        "login": "codinomade",
+        "displayName": "Codinomade"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMi4xNjY4NDc4ODk4MTYxMiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T21:00:05Z",
+       "broadcaster": {
+        "login": "xpollagaming",
+        "displayName": "XpollaGaming"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMi4zNzg1NTk5Njg3NTUyNDYsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T05:06:13Z",
+       "broadcaster": {
+        "login": "lanqing1205",
+        "displayName": "\u862d\u78ec"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMS40NzE1NzMyMDI3NDc3NTIsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T00:29:26Z",
+       "broadcaster": {
+        "login": "flattematoufffe",
+        "displayName": "FlatteMaToufffe"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMS45MTMzMjY0NzEwOTI0ODksImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T23:44:39Z",
+       "broadcaster": {
+        "login": "bobbygdlight",
+        "displayName": "BobbyGDLight"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMS4xMTc3NDE0MzIwNjgzNDQsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:28:29Z",
+       "broadcaster": {
+        "login": "jakethevikingtv",
+        "displayName": "JakeTheVikingTV"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMS40MjUxNTMwMTAzOTA5NjgsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T02:18:04Z",
+       "broadcaster": {
+        "login": "papa_flexx",
+        "displayName": "Papa_Flexx"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMS42Mjk0NDI1MzgwNDg0NzYsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T18:52:44Z",
+       "broadcaster": {
+        "login": "fox_agriel",
+        "displayName": "fox_agriel"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMS4xNTQ5MjU0NzkxMjQwNSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T23:18:25Z",
+       "broadcaster": {
+        "login": "a_helpful_gamer",
+        "displayName": "A_Helpful_Gamer"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMS44OTA0Mzk5MjM1OTQzNDMsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T01:18:14Z",
+       "broadcaster": {
+        "login": "jescrity",
+        "displayName": "jescrity"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMC43MTM1MzgwNzcxMjc1NDcsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T00:11:41Z",
+       "broadcaster": {
+        "login": "nuckyscavosky",
+        "displayName": "NuckyScavosky"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMC4wNzgxMjk0NTI0Mzg1OSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:04:51Z",
+       "broadcaster": {
+        "login": "hobbitide",
+        "displayName": "Hobbitide"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMC40NzU3MjAyNzQ4Mzg1NTUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T18:49:49Z",
+       "broadcaster": {
+        "login": "kanalie_games",
+        "displayName": "kanalie_games"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMC4xNTQ4MjExNjQyNDM1OCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T22:34:30Z",
+       "broadcaster": {
+        "login": "yorileyyy",
+        "displayName": "YoRileyyy"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMC45NDk1NzExMDE2ODE2OTUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T22:29:49Z",
+       "broadcaster": {
+        "login": "anactualpotato_1",
+        "displayName": "AnActualPotato_1"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMC42ODg3Mjk0MTQ0MTEwNTksImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T00:03:54Z",
+       "broadcaster": {
+        "login": "livehashrosin",
+        "displayName": "LiveHashRosin"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMC44MzIwMDU1Mjc1Mjk4NjcsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-27T22:29:33Z",
+       "broadcaster": {
+        "login": "reynando",
+        "displayName": "REYNANDO"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjoxMC4zNjYwNDg3NjQ1MjI2NjUsImQiOmZhbHNlLCJ0Ijp0cnVlfQ==",
+      "node": {
+       "createdAt": "2026-11-28T00:56:14Z",
+       "broadcaster": {
+        "login": "eurodave",
+        "displayName": "eurodave"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo5LjQzNDQ5MzYyNjU2OTA0NywiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T18:43:59Z",
+       "broadcaster": {
+        "login": "robertohmz",
+        "displayName": "robertohmz"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo4Ljk2MzAyOTE2MDYyMTM1LCJkIjpmYWxzZSwidCI6dHJ1ZX0=",
+      "node": {
+       "createdAt": "2026-11-28T00:39:52Z",
+       "broadcaster": {
+        "login": "hark0_",
+        "displayName": "Hark0_"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo3Ljk3NTM4NjgxNDY3NDIyLCJkIjpmYWxzZSwidCI6dHJ1ZX0=",
+      "node": {
+       "createdAt": "2026-11-27T20:58:49Z",
+       "broadcaster": {
+        "login": "eric7string",
+        "displayName": "eric7string"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo3LjM5MDIzOTAxODEwNjQyMywiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T21:54:12Z",
+       "broadcaster": {
+        "login": "pokolokofon",
+        "displayName": "pokolokofon"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo3Ljg4OTYzNDYxMzE1NDgzNiwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:26:51Z",
+       "broadcaster": {
+        "login": "lightningshotz",
+        "displayName": "Lightningshotz"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo2LjczNzQ0NzU5MTY3MDE5NSwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T22:32:04Z",
+       "broadcaster": {
+        "login": "zac_ewe",
+        "displayName": "zac_ewe"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo2LjM0MDgzMDE3ODMxMjIyLCJkIjpmYWxzZSwidCI6dHJ1ZX0=",
+      "node": {
+       "createdAt": "2026-11-28T02:03:56Z",
+       "broadcaster": {
+        "login": "teerollf",
+        "displayName": "TeeROLLF"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo1LjUwMDA2MDg4NDg2NDA4NCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-27T19:00:35Z",
+       "broadcaster": {
+        "login": "generaltacokilla",
+        "displayName": "GeneralTacoKilla"
+       }
+      }
+     },
+     {
+      "cursor": "eyJzIjo1LjU3NjczMDUzMjkzODc4NCwiZCI6ZmFsc2UsInQiOnRydWV9",
+      "node": {
+       "createdAt": "2026-11-28T00:36:05Z",
+       "broadcaster": {
+        "login": "chapezke",
+        "displayName": "Chapezke"
+       }
+      }
+     }
+    ],
+    "pageInfo": {
+     "hasNextPage": true
+    }
+   }
+  }
+ },
+ "extensions": {
+  "durationMilliseconds": 49,
+  "requestID": "01M8G1CPPD4G2CRRTJANRX322N"
+ }
+}

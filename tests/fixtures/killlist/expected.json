@@ -1,0 +1,51 @@
+{
+  "factory_pmc.png": {"scrollbar": false, "rows": [
+    {"num": 1, "location": "Factory", "elapsed": "00:01:29", "name": "???", "level": null, "faction": "PMC", "status": "???"},
+    {"num": 2, "location": "Factory", "elapsed": "00:02:44", "name": "VaseLineYautja", "level": 46, "faction": "USEC", "status": "Killed (NL545 GP, thorax, 8.2m)"}
+  ]},
+  "customs_3.png": {"scrollbar": false, "rows": [
+    {"num": 1, "location": "Customs", "elapsed": "00:03:12", "name": "ExtractCamper68", "level": 15, "faction": "USEC", "status": "Headshot (MP5, 11.7m)"},
+    {"num": 2, "location": "Customs", "elapsed": "00:04:29", "name": "Alvian Drob", "level": null, "faction": "SCAV", "status": "Headshot (MP5, 61.7m)"},
+    {"num": 3, "location": "Customs", "elapsed": "00:13:17", "name": "???", "level": null, "faction": "PMC", "status": "???"}
+  ]},
+  "factory_infected.png": {"scrollbar": false, "rows": [
+    {"num": 1, "location": "Factory", "elapsed": "00:02:50", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (Desert Eagle L5, 6.9m)"},
+    {"num": 2, "location": "Factory", "elapsed": "00:02:58", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (HK 416A5, 1.8m)"}
+  ]},
+  "gz_6.png": {"scrollbar": true, "rows": [
+    {"num": 1, "location": "Ground Zero", "elapsed": "00:01:48", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (NL545 GP, 6.9m)"},
+    {"num": 2, "location": "Ground Zero", "elapsed": "00:01:50", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (NL545 GP, 0.7m)"},
+    {"num": 3, "location": "Ground Zero", "elapsed": "00:04:48", "name": "Friz Upitysh", "level": null, "faction": "SCAV", "status": "Headshot (NL545 GP, 7.3m)"},
+    {"num": 4, "location": "Ground Zero", "elapsed": "00:16:08", "name": "Oleg Kosyak", "level": null, "faction": "SCAV", "status": "Headshot (NL545 GP, 8.1m)"},
+    {"num": 5, "location": "Ground Zero", "elapsed": "00:16:21", "name": "Timurka Travmat", "level": null, "faction": "SCAV", "status": "Headshot (NL545 GP, 26.4m)"},
+    {"num": 6, "location": "Ground Zero", "elapsed": "00:17:05", "name": "Mitrofan Operator", "level": null, "faction": "SCAV", "status": "Headshot (NL545 GP, 10.4m)"},
+    {"num": 7, "location": "Ground Zero", "elapsed": "00:17:56", "name": "Miroslav Ebalay", "level": null, "faction": "SCAV", "status": "Headshot (NL545 GP, 16m)"},
+    {"num": 8, "location": "Ground Zero", "elapsed": "00:18:00", "name": "Kostyan Sila", "level": null, "faction": "SCAV", "status": "Headshot (NL545 GP, 26.5m)"},
+    {"num": 9, "location": "Ground Zero", "elapsed": "00:18:03", "name": "Tolya Korol", "level": null, "faction": "SCAV", "status": "Headshot (NL545 GP, 31.4m)"},
+    {"num": 10, "location": "Ground Zero", "elapsed": "00:18:11", "name": "Mityay Pecheneg", "level": null, "faction": "SCAV", "status": "Headshot (NL545 GP, 31.9m)"}
+  ]},
+  "infected_top.png": {"scrollbar": true, "rows": [
+    {"num": 1, "location": "Infected Factory", "elapsed": "00:01:54", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 2.3m)"},
+    {"num": 2, "location": "Infected Factory", "elapsed": "00:02:55", "name": "???", "level": null, "faction": "PMC", "status": "???"},
+    {"num": 3, "location": "Infected Factory", "elapsed": "00:03:01", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (Model 1, 5.3m)"},
+    {"num": 4, "location": "Infected Factory", "elapsed": "00:03:09", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 1.7m)"},
+    {"num": 5, "location": "Infected Factory", "elapsed": "00:03:14", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 4.1m)"},
+    {"num": 6, "location": "Infected Factory", "elapsed": "00:03:15", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (AA-12 Gen 1, 0.5m)"},
+    {"num": 7, "location": "Infected Factory", "elapsed": "00:03:16", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (AA-12 Gen 1, 8.5m)"},
+    {"num": 8, "location": "Infected Factory", "elapsed": "00:03:18", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 2.2m)"},
+    {"num": 9, "location": "Infected Factory", "elapsed": "00:03:19", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 6.4m)"},
+    {"num": 10, "location": "Infected Factory", "elapsed": "00:04:34", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (AA-12 Gen 1, 2.2m)"}
+  ]},
+  "infected_scrolled.png": {"scrollbar": true, "rows": [
+    {"num": 2, "location": "Infected Factory", "elapsed": "00:02:55", "name": "???", "level": null, "faction": "PMC", "status": "???"},
+    {"num": 3, "location": "Infected Factory", "elapsed": "00:03:01", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (Model 1, 5.3m)"},
+    {"num": 4, "location": "Infected Factory", "elapsed": "00:03:09", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 1.7m)"},
+    {"num": 5, "location": "Infected Factory", "elapsed": "00:03:14", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 4.1m)"},
+    {"num": 6, "location": "Infected Factory", "elapsed": "00:03:15", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (AA-12 Gen 1, 0.5m)"},
+    {"num": 7, "location": "Infected Factory", "elapsed": "00:03:16", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (AA-12 Gen 1, 8.5m)"},
+    {"num": 8, "location": "Infected Factory", "elapsed": "00:03:18", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 2.2m)"},
+    {"num": 9, "location": "Infected Factory", "elapsed": "00:03:19", "name": "???", "level": null, "faction": "INFECTED", "status": "Killed (AA-12 Gen 1, thorax, 6.4m)"},
+    {"num": 10, "location": "Infected Factory", "elapsed": "00:04:34", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (AA-12 Gen 1, 2.2m)"},
+    {"num": 11, "location": "Infected Factory", "elapsed": "00:04:35", "name": "???", "level": null, "faction": "INFECTED", "status": "Headshot (AA-12 Gen 1, 2.1m)"}
+  ]}
+}

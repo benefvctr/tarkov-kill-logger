@@ -1,0 +1,62 @@
+{
+ "data": {
+  "user": {
+   "login": "stankrat",
+   "displayName": "stankRat",
+   "stream": {
+    "createdAt": "2026-11-27T23:52:58Z",
+    "archiveVideo": {
+     "id": "2942739306"
+    }
+   },
+   "videos": {
+    "edges": [
+     {
+      "node": {
+       "id": "2942739306",
+       "createdAt": "2026-11-27T23:53:03Z",
+       "lengthSeconds": 11083,
+       "status": "RECORDING"
+      }
+     },
+     {
+      "node": {
+       "id": "2940845931",
+       "createdAt": "2026-11-26T00:03:56Z",
+       "lengthSeconds": 20850,
+       "status": "RECORDED"
+      }
+     },
+     {
+      "node": {
+       "id": "2939869738",
+       "createdAt": "2026-11-25T00:19:50Z",
+       "lengthSeconds": 24850,
+       "status": "RECORDED"
+      }
+     },
+     {
+      "node": {
+       "id": "2937863771",
+       "createdAt": "2026-11-22T23:34:15Z",
+       "lengthSeconds": 25120,
+       "status": "RECORDED"
+      }
+     },
+     {
+      "node": {
+       "id": "2936720425",
+       "createdAt": "2026-11-21T23:42:27Z",
+       "lengthSeconds": 25200,
+       "status": "RECORDED"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "extensions": {
+  "durationMilliseconds": 46,
+  "requestID": "01M8G1CPZ7GN8J7Q6KH5M1J403"
+ }
+}

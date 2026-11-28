@@ -1,0 +1,57 @@
+{
+ "data": {
+  "user": {
+   "login": "leth1",
+   "displayName": "leth1",
+   "stream": null,
+   "videos": {
+    "edges": [
+     {
+      "node": {
+       "id": "2915230172",
+       "createdAt": "2026-10-30T22:39:48Z",
+       "lengthSeconds": 8630,
+       "status": "RECORDED"
+      }
+     },
+     {
+      "node": {
+       "id": "2908950018",
+       "createdAt": "2026-10-23T23:06:15Z",
+       "lengthSeconds": 11170,
+       "status": "RECORDED"
+      }
+     },
+     {
+      "node": {
+       "id": "2906278574",
+       "createdAt": "2026-10-20T22:21:12Z",
+       "lengthSeconds": 10990,
+       "status": "RECORDED"
+      }
+     },
+     {
+      "node": {
+       "id": "2902647093",
+       "createdAt": "2026-10-16T21:55:15Z",
+       "lengthSeconds": 7770,
+       "status": "RECORDED"
+      }
+     },
+     {
+      "node": {
+       "id": "2900073082",
+       "createdAt": "2026-10-13T22:55:41Z",
+       "lengthSeconds": 19110,
+       "status": "RECORDED"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "extensions": {
+  "durationMilliseconds": 83,
+  "requestID": "01M8G1CP9WF1JM0TF215NET7JC"
+ }
+}
